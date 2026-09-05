@@ -20,7 +20,7 @@ BANNER_END_X = 0.81
 BANNER_END_Y = 0.65
 
 # ================= API CONFIG =================
-INFO_API_URL = "https://vertex-nine-eta.vercel.app/info"
+INFO_API_URL = "https://info.bhimsainik.qzz.io//info"
 
 BASE64 = "aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doL1NoYWhHQ3JlYXRvci9pY29uQG1haW4vUE5H"
 ICON_BASE_URL = base64.b64decode(BASE64).decode("utf-8")
