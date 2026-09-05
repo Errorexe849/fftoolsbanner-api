@@ -20,7 +20,7 @@ BANNER_END_X = 0.81
 BANNER_END_Y = 0.65
 
 # ================= API CONFIG =================
-INFO_API_URL = "https://info.bhimsainik.qzz.io//info"
+INFO_API_URL = "https://info.bhimsainik.qzz.io/info"
 
 BASE64 = "aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doL1NoYWhHQ3JlYXRvci9pY29uQG1haW4vUE5H"
 ICON_BASE_URL = base64.b64decode(BASE64).decode("utf-8")
@@ -76,7 +76,7 @@ def load_unicode_font(size, font_file=FONT_FILE):
 
 # ================= IMAGE FETCH =================
 async def fetch_image_bytes(item_id):
-    if not item_id or str(item_id) in ["0", "None", "null"]:
+    if not item_id or str(item_id) in ["0", "None", "null", ""]:
         print(f"DEBUG: Invalid image ID -> {item_id}")
         return None
 
@@ -96,14 +96,14 @@ async def fetch_image_bytes(item_id):
     return None
 
 # ================= IMAGE CONVERTER =================
-def bytes_to_image(img_bytes):
+def bytes_to_image(img_bytes, default_size=(400, 400)):
     if img_bytes:
         try:
             return Image.open(io.BytesIO(img_bytes)).convert("RGBA")
         except Exception as e:
             print(f"DEBUG: Image decode error -> {e}")
 
-    return Image.new("RGBA", (400, 400), (180, 180, 180, 255))
+    return Image.new("RGBA", default_size, (50, 50, 60, 255))
 
 # ================= TEXT DRAW =================
 def is_cherokee(char):
@@ -353,15 +353,26 @@ async def get_profile(uid: str):
     # ================= IDS =================
     avatar_id = (
         account.get("headPic")
+        or account.get("avatarId")
+        or account.get("avatar_id")
         or account.get("AccountAvatarId")
         or captain.get("headPic")
+        or captain.get("avatarId")
         or data.get("profileInfo", {}).get("avatarId")
+        or data.get("socialInfo", {}).get("avatarId")
     )
 
     banner_id = (
         account.get("bannerId")
+        or account.get("banner_id")
         or account.get("AccountBannerId")
+        or account.get("equipBanner")
+        or account.get("equippedBannerId")
+        or account.get("bannerPic")
         or captain.get("bannerId")
+        or captain.get("banner_id")
+        or data.get("profileInfo", {}).get("bannerId")
+        or data.get("socialInfo", {}).get("bannerId")
     )
 
     print(
